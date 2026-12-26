@@ -1,6 +1,6 @@
 const games = [
   { id: 1, title: "Portal", status: "Playing" },
-  { id: 2, title: "Hollow Knight", status: "Completed" },
+  { id: 2, title: "Hollow Knight", status: "Finished" },
 ]
 
 let nextId = 3
@@ -55,7 +55,7 @@ function removeGame(id) {
   return true
 }
 
-module.exports = {
+export {
   findAll,
   findById,
   addGame,

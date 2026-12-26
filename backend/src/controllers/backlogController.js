@@ -108,7 +108,7 @@ function deleteGame(req, res) {
   return res.status(204).send()
 }
 
-module.exports = {
+export {
   listGames,
   getGame,
   createGame,
