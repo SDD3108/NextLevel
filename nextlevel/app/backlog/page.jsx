@@ -157,7 +157,7 @@ export default function Backlog() {
             className="d-flex flex-wrap align-items-center gap-2 border-bottom py-3"
           >
             <strong className="me-auto text-break">{item.title}</strong>
-            <span className="badge rounded-pill text-bg-light">
+            <span className="rounded-pill text-bg-light text-2xl">
               {item.status}
             </span>
             <button
