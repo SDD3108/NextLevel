@@ -13,3 +13,23 @@ Router выбирает функцию по двум вещам — HTTP-мет�
 5. Здесь нет поиска по массиву или отправки ответа. Префикс /api/backlog добавляет app.js.
 Проверка. GET /api/backlog/abc должен попасть в checkId. GET /api/backlog не должен требовать id.
 */
+
+import { Router } from "express"
+import { checkId } from "@/middleware/checkId.js"
+import {
+  listGames,
+  getGame,
+  createGame,
+  updateGame,
+  deleteGame
+} from "../controllers/backlogController.js"
+
+const router = Router()
+
+router.get("/", listGames)
+router.post("/", createGame)
+router.get("/:id", checkId, getGame)
+router.put("/:id", checkId, updateGame)
+router.delete("/:id", checkId, deleteGame)
+
+export default router

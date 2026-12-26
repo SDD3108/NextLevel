@@ -8,3 +8,13 @@ Middleware — функция, через которую проходит зап
 5. Сразу после регистрации обработчика вызови next() один раз. Если ждать finish для вызова next, ответ никогда не начнётся.
 Проверка. Открой /api/backlog?search=portal. В терминале ожидается одна строка вроде GET /api/backlog?search=portal 200 4 ms. Время будет другим.
 */
+const logger = (req,res,next)=>{
+    const time = performance.now();
+    res.once("finish",()=>{
+        const newTime = (performance.now() - time).toFixed(2);
+        console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${newTime} ms`);
+    })
+    next();
+}
+
+export default logger

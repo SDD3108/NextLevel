@@ -9,3 +9,11 @@
 Проверка после шага 2. Из backend запусти npm run dev. Терминал должен продолжать работать. Остановить можно Ctrl+C.
 EADDRINUSE означает, что порт занят. Проверь, не запущен ли уже Next.js на 3000.
 */
+
+import app from './app.js';
+
+const port = process.env.PORT || 3000;
+
+app.listen(port, () => {
+  console.log(`NextLevel: http://localhost:${port}/api/backlog`)
+})
