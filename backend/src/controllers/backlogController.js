@@ -1,10 +1,10 @@
-const {
+import {
   findAll,
   findById,
   addGame,
   replaceGame,
   removeGame,
-} = require("../models/backlogModel.js")
+} from "../models/backlogModel.js"
 
 const ALLOWED_STATUSES = ["Plan to play", "Playing", "Finished"]
 
