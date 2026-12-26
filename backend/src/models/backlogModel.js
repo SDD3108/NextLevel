@@ -1,16 +1,64 @@
-/*
-Напарник • 1. Память приложения
-Модель — обычный JS-файл, который работает с данными. Ей не нужны Express, req и res.
-1. Создай массив на уровне файла, вне функций. Для начала положи две разные игры. Пример одной записи
-   {"id":1,"title":"Portal","status":"Playing"}
-2. Следующий id хранится в отдельном счётчике. Начни с числа на единицу больше максимального id. При удалении не уменьшай его.
-3. Экспортируй именованные функции. Сначала напиши и проверь одну, затем переходи к следующей.
-   findAll(search) — верни все игры для пустой строки. Иначе сравни название и запрос в нижнем регистре через includes и filter. Не перезаписывай сам массив результатом поиска.
-   findById(id) — через find найди объект с таким числовым id. При отсутствии верни undefined.
-   addGame(title, status) — собери объект с новым id, добавь в массив, увеличь счётчик и верни объект. push возвращает длину, поэтому сохрани объект отдельно.
-   replaceGame(id, title, status) — найди игру, обнови только два поля, верни её. Если игры нет, верни undefined.
-   removeGame(id) — через findIndex получи позицию. При -1 верни false. Иначе удали один элемент через splice и верни true. Индекс -1 удалил бы последнюю игру.
-4. Проверь независимо от Дамира. Временно внизу файла выведи в консоль результаты вызовов и запусти из backend команду node src/models/backlogModel.js.
-Проверка. Поиск PORT находит Portal. Удали первую игру, создай ещё одну, сравни id. Повторное удаление старого id не должно менять список. Убери проверочные вызовы перед коммитом.
-После перезапуска данные возвращаются к исходным — массив живёт только в памяти процесса.
-*/
+const games = [
+  { id: 1, title: "Portal", status: "Playing" },
+  { id: 2, title: "Hollow Knight", status: "Completed" },
+]
+
+let nextId = 3
+
+function findAll(search) {
+  if (!search) {
+    return games
+  }
+
+  const query = search.toLowerCase()
+  return games.filter((game) => game.title.toLowerCase().includes(query))
+}
+
+function findById(id) {
+  return games.find((game) => game.id === id)
+}
+
+function addGame(title, status) {
+  const newGame = {
+    id: nextId,
+    title,
+    status,
+  }
+
+  games.push(newGame)
+  nextId += 1
+
+  return newGame
+}
+
+function replaceGame(id, title, status) {
+  const game = findById(id)
+
+  if (!game) {
+    return undefined
+  }
+
+  game.title = title
+  game.status = status
+
+  return game
+}
+
+function removeGame(id) {
+  const index = games.findIndex((game) => game.id === id)
+
+  if (index === -1) {
+    return false
+  }
+
+  games.splice(index, 1)
+  return true
+}
+
+module.exports = {
+  findAll,
+  findById,
+  addGame,
+  replaceGame,
+  removeGame,
+}
