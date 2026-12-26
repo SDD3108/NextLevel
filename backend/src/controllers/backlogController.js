@@ -1,13 +1,117 @@
-/*
-Напарник • 3. Работа с запросом
-Контроллер переводит HTTP-запрос в вызов модели, а результат — в ответ браузеру.
-1. Импортируй функции из ../models/backlogModel.js. Экспортируй пять именованных обработчиков для Дамира. Каждый получает req и res.
-2. listGames. Возьми search из req.query. Если параметр отсутствует, используй пустую строку. Отклони нестроковое значение с 400. Убери пробелы по краям, вызови findAll, верни массив с 200. Нет совпадений — пустой массив с 200.
-3. getGame. Передай req.gameId в findById. Если результата нет, верни 404 и {"message":"Game not found"}. Иначе верни сам объект с 200.
-4. Для createGame и updateGame придумай одну общую проверку тела. Оно может отсутствовать. Сначала проверь типы, потом вызывай trim. title — строка от 1 до 100 символов после trim. status — строго Plan to play, Playing или Finished. Оба поля обязательны. При любой ошибке верни 400 с message и закончи выполнение. Не бери id из тела.
-5. createGame. Передай очищенные поля в addGame. Верни созданную игру с 201.
-6. updateGame. Вызови replaceGame с req.gameId и обоими полями. Верни изменённую игру с 200 или сообщение с 404.
-7. deleteGame. Вызови removeGame. При false отправь 404. При успехе заверши ответ с 204 без JSON и текста.
-8. Проверяй, что каждая ветка отправляет ровно один ответ. return после ранней ошибки предотвращает вторую отправку. Не превращай неожиданные ошибки в 400.
-Проверка. Отправь POST без title, с числом вместо title и с пробелами. Во всех трёх случаях 400, размер массива не меняется. Проверь так же PUT.
-*/
+const {
+  findAll,
+  findById,
+  addGame,
+  replaceGame,
+  removeGame,
+} = require("../models/backlogModel.js")
+
+const ALLOWED_STATUSES = ["Plan to play", "Playing", "Finished"]
+
+function validateGameBody(body) {
+  if (!body || typeof body !== "object") {
+    return { 
+        error: "Request body is required" 
+    }
+  }
+
+  const { title, status } = body
+
+  if (typeof title !== "string") {
+    return { 
+        error: "Title must be a string" 
+    }
+  }
+
+  const trimmedTitle = title.trim()
+
+  if (trimmedTitle.length < 1 || trimmedTitle.length > 100) {
+    return { 
+        error: "Title must be between 1 and 100 characters" 
+    }
+  }
+
+  if (typeof status !== "string" || !ALLOWED_STATUSES.includes(status)) {
+    return {
+      error: "Status must be one of: Plan to play, Playing, Finished",
+    }
+  }
+
+  return {
+    data: {
+      title: trimmedTitle,
+      status,
+    },
+  }
+}
+
+function listGames(req, res) {
+  const { search } = req.query
+
+  if (search !== undefined && typeof search !== "string") {
+    return res.status(400).json({ message: "Search must be a string" })
+  }
+
+  const query = search === undefined ? "" : search.trim()
+  const games = findAll(query)
+
+  return res.status(200).json(games)
+}
+
+function getGame(req, res) {
+  const game = findById(req.gameId)
+
+  if (!game) {
+    return res.status(404).json({ message: "Game not found" })
+  }
+
+  return res.status(200).json(game)
+}
+
+function createGame(req, res) {
+  const validation = validateGameBody(req.body)
+
+  if (validation.error) {
+    return res.status(400).json({ message: validation.error })
+  }
+
+  const { title, status } = validation.data
+  const newGame = addGame(title, status)
+
+  return res.status(201).json(newGame)
+}
+
+function updateGame(req, res) {
+  const validation = validateGameBody(req.body)
+
+  if (validation.error) {
+    return res.status(400).json({ message: validation.error })
+  }
+
+  const { title, status } = validation.data
+  const updatedGame = replaceGame(req.gameId, title, status)
+
+  if (!updatedGame) {
+    return res.status(404).json({ message: "Game not found" })
+  }
+
+  return res.status(200).json(updatedGame)
+}
+
+function deleteGame(req, res) {
+  const removed = removeGame(req.gameId)
+
+  if (!removed) {
+    return res.status(404).json({ message: "Game not found" })
+  }
+
+  return res.status(204).send()
+}
+
+module.exports = {
+  listGames,
+  getGame,
+  createGame,
+  updateGame,
+  deleteGame,
+}
