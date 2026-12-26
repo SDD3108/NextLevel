@@ -1,12 +1,11 @@
-function checkId(req, res, next) {
-const id = Number(req.params.id)
+function checkId(req, res, next){
+    const id = Number(req.params.id)
+    if (!Number.isSafeInteger(id) || id <= 0) {
+        return res.status(400).json({ message: "Invalid game id" })
+    }
 
-if (!Number.isSafeInteger(id) || id <= 0) {
-  return res.status(400).json({ message: "Invalid game id" })
+    req.gameId = id
+    return next()
 }
 
-  req.gameId = id
-  return next()
-}
-
-module.exports = { checkId }
+export { checkId }
