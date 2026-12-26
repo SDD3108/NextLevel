@@ -1,0 +1,25 @@
+{
+  "name": "nextlevel-backend",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/SDD3108/WT-Mid#readme",
+  "bugs": {
+    "url": "https://github.com/SDD3108/WT-Mid/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDD3108/WT-Mid.git"
+  },
+  "license": "ISC",
+  "author": "SDD3108,kwnkatomi",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
