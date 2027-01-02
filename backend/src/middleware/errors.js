@@ -8,7 +8,36 @@ export const errorHandler = (err, req, res, next)=>{
     if(res.headersSent){
         return next(err)
     }
-    
+    // то что пустые это тебе сара
+    switch(err.code){
+        case "23001":
+        
+        case "23503":
+            return res.status(400).json({ message: "Related record is missing or still in use" })
+        break;
+        case "23505":
+            return res.status(409).json({ message: "Record already exists" })
+        break;
+        case "23502":
+
+        break;
+        case "23514":
+        
+        break;
+        case "22001":
+        
+        break;
+        case "22003":
+        
+        break;
+        case "22P02":
+            return res.status(400).json({ message: "Invalid field value" })
+        break;
+        default:
+            console.error("Unexpected request error", err.code || err.name)
+            return res.status(500).json({ message: "Internal server error" })
+        break;
+    }
     switch(err.status){
         case 400:
             const messageText = err.type == "entity.parse.failed" ? "Invalid JSON" : "Bad request"

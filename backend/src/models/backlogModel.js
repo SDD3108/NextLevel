@@ -1,6 +1,14 @@
 const games = [
-  { id: 1, title: "Portal", status: "Playing" },
-  { id: 2, title: "Hollow Knight", status: "Finished" },
+  {
+    id: 1,
+    title: "Portal",
+    status: "Playing",
+  },
+  {
+    id: 2,
+    title: "Hollow Knight",
+    status: "Finished",
+  },
 ]
 
 let nextId = 3
